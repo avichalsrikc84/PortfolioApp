@@ -1,39 +1,23 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<section class="max-w-7xl mx-auto px-6 py-16">
+<section class="max-w-6xl mx-auto px-6 py-16">
 
-  <div class="flex justify-between items-center mb-10">
-    <h1 class="text-3xl font-bold">Owner Dashboard</h1>
+  <h1 class="text-4xl font-bold mb-10">
+    Owner Dashboard
+  </h1>
 
-    <a href="/admin/portfolio/project/add/"
-       class="bg-indigo-600 text-white px-5 py-2 rounded-xl hover:bg-indigo-700">
-       + Add Project
-    </a>
-  </div>
+  <a href="/admin/portfolio/project/add/"
+     class="inline-block mb-8 px-6 py-3 rounded-xl
+            bg-indigo-600 text-white font-semibold">
+    ➕ Add New Project
+  </a>
 
-  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <div class="grid md:grid-cols-3 gap-6">
     {% for project in projects %}
-      <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow">
-
-        <h3 class="text-xl font-semibold mb-2">
-          {{ project.title }}
-        </h3>
-
-        <p class="text-sm text-slate-500 dark:text-slate-300 mb-4">
-          {{ project.description|truncatewords:20 }}
-        </p>
-
-        <div class="flex gap-3">
-          <a href="/admin/portfolio/project/{{ project.id }}/change/"
-             class="text-indigo-600 font-medium">
-             Edit
-          </a>
-        </div>
-
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 shadow">
+        <h3 class="font-bold">{{ project.title }}</h3>
       </div>
-    {% empty %}
-      <p>No projects yet.</p>
     {% endfor %}
   </div>
 

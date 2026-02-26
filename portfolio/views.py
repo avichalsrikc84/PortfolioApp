@@ -6,8 +6,10 @@ from django.http import FileResponse
 import os
 from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Count
-from django.utils.timezone import now
-from datetime import timedelta
+from django.contrib.auth.decorators import login_required, user_passes_test
+from django.contrib.auth import authenticate, login, logout
+from django.shortcuts import render, redirect
+from .models import Project
 
 
 
@@ -126,4 +128,35 @@ def owner_dashboard(request):
     projects = Project.objects.all().order_by('-id')
     return render(request, 'portfolio/owner_dashboard.html', {
         'projects': projects
+    })
+
+def is_owner(user):
+    return user.is_authenticated and user.is_superuser
+
+def owner_login(request):
+    if request.user.is_authenticated and request.user.is_superuser:
+        return redirect('owner_dashboard')
+
+    if request.method == "POST":
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+
+        user = authenticate(request, username=username, password=password)
+
+        if user is not None and user.is_superuser:
+            login(request, user)
+            return redirect('owner_dashboard')
+        else:
+            return render(request, "portfolio/owner_login.html", {
+                "error": "Invalid credentials"
+            })
+
+    return render(request, "portfolio/owner_login.html")
+
+@login_required
+@user_passes_test(is_owner)
+def owner_dashboard(request):
+    projects = Project.objects.all().order_by("-id")
+    return render(request, "portfolio/owner_dashboard.html", {
+        "projects": projects
     })

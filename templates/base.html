@@ -2,6 +2,17 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+  <script>
+if (
+  localStorage.theme === "dark" ||
+  (!("theme" in localStorage) &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches)
+) {
+  document.documentElement.classList.add("dark");
+} else {
+  document.documentElement.classList.remove("dark");
+}
+</script>
     <meta charset="UTF-8">
     <title>Avichal Srivastava | Portfolio</title>
 
@@ -76,6 +87,15 @@ tailwind.config = {
       <a href="/contact/" class="font-medium hover:text-indigo-500 transition">
         Contact
       </a>
+
+      {% if user.is_authenticated and user.is_superuser %}
+<a href="{% url 'owner_dashboard' %}"
+   class="px-4 py-2 rounded-xl font-semibold
+          text-indigo-600 dark:text-indigo-400
+          hover:bg-indigo-50 dark:hover:bg-slate-800 transition">
+   Owner Panel
+</a>
+{% endif %}
 
       <!-- Dark Toggle -->
       <button onclick="toggleDarkMode()"

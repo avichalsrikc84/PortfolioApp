@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% block content %}
+{% load static %}
 
 <!-- 🚀 PREMIUM HERO -->
 <section class="relative overflow-hidden">
@@ -15,7 +16,7 @@
       Avichal Srivastava
     </h1>
 
-    <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300
+    <p class="text-lg md:text-xl text-slate-700 dark:text-slate-300
               max-w-3xl mx-auto mb-10">
       Full-stack & data science fresher focused on high-performance
       Django systems, clean architecture, and real-world impact.
@@ -56,7 +57,7 @@
       </h2>
 
       <p class="text-lg leading-relaxed
-                text-slate-600 dark:text-slate-300">
+                text-slate-700 dark:text-slate-300">
         I am a highly motivated Full-Stack and Data Science fresher
         with strong foundations in Data Structures & Algorithms,
         scalable Django development, and real-world problem solving.
@@ -65,7 +66,7 @@
       </p>
 
       <p class="mt-4 text-lg leading-relaxed
-                text-slate-600 dark:text-slate-300">
+                text-slate-700 dark:text-slate-300">
         My recent work includes the <span class="font-semibold text-indigo-500">
         Extinction Vault</span> and a
         <span class="font-semibold text-indigo-500">
@@ -90,28 +91,28 @@
 
         <div>
           <p class="text-3xl font-black text-indigo-500">Fresher</p>
-          <p class="text-sm text-slate-500 dark:text-slate-400">
+          <p class="text-sm text-slate-700 dark:text-slate-300">
             Experience Level
           </p>
         </div>
 
         <div>
           <p class="text-3xl font-black text-indigo-500">DSA</p>
-          <p class="text-sm text-slate-500 dark:text-slate-400">
+          <p class="text-sm text-slate-700 dark:text-slate-300">
             Strong Foundation
           </p>
         </div>
 
         <div>
           <p class="text-3xl font-black text-indigo-500">2+</p>
-          <p class="text-sm text-slate-500 dark:text-slate-400">
+          <p class="text-sm text-slate-700 dark:text-slate-300">
             Major Projects
           </p>
         </div>
 
         <div>
           <p class="text-3xl font-black text-indigo-500">FAANG</p>
-          <p class="text-sm text-slate-500 dark:text-slate-400">
+          <p class="text-sm text-slate-700 dark:text-slate-300">
             Target Companies
           </p>
         </div>
@@ -131,7 +132,11 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
 
         {% for skill in skills %}
-<div class="bg-white rounded-2xl p-6 shadow hover:shadow-xl transition font-semibold">
+<div class="bg-white dark:bg-slate-900
+            border border-slate-200 dark:border-slate-800
+            rounded-2xl p-6 shadow hover:shadow-xl
+            transition font-semibold
+            text-slate-800 dark:text-slate-200">
     {{ skill }}
 </div>
 {% endfor %}
@@ -146,10 +151,12 @@
     Certifications
   </h2>
 
+  <!-- ✅ GRID START -->
   <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-    <!-- Certificate Card -->
-    <div class="group bg-white dark:bg-slate-800 rounded-2xl p-6 shadow hover:shadow-2xl transition">
+    <!-- ✅ Certificate 1 -->
+    <div class="group bg-white dark:bg-slate-900
+border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow hover:shadow-2xl transition">
 
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-semibold">
@@ -160,19 +167,50 @@
         </span>
       </div>
 
-      <p class="text-sm text-slate-500 dark:text-slate-300 mb-4">
+      <p class="text-sm text-slate-700 dark:text-slate-300 mb-4">
         Summer Training focused on ML pipelines, data preprocessing,
         model evaluation, and real-world datasets.
       </p>
 
       <div class="flex justify-between items-center text-sm">
-        <span class="font-medium text-slate-600 dark:text-slate-400">
-          Issued by: Deloitte 
+        <span class="font-medium text-slate-700 dark:text-slate-300">
+          Issued by: Deloitte
         </span>
 
-        <!-- OPTIONAL certificate link -->
-        <!-- Replace # with your certificate PDF -->
-        <a href="static/certificate.pdf"
+        <a href="{% static 'certificates/certificate.pdf' %}"
+           target="_blank"
+           class="text-indigo-600 font-semibold hover:underline">
+          View
+        </a>
+      </div>
+
+    </div>
+
+    <!-- ✅ Certificate 2 -->
+    <div class="group bg-white dark:bg-slate-900
+border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow hover:shadow-2xl transition">
+
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-semibold">
+          HP Data Science Certification
+        </h3>
+        <span class="text-xs px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full">
+          Certified
+        </span>
+      </div>
+
+      <p class="text-sm text-slate-700 dark:text-slate-300 mb-4">
+        Industry certification covering data analysis, machine learning fundamentals,
+        and practical data science workflows.
+      </p>
+
+      <div class="flex justify-between items-center text-sm">
+        <span class="font-medium text-slate-700 dark:text-slate-300">
+          Issued by: HP (Hewlett-Packard)
+        </span>
+
+        <a href="{% static 'certificates/hp_datascience_certificate.pdf' %}"
+           target="_blank"
            class="text-indigo-600 font-semibold hover:underline">
           View
         </a>
@@ -181,6 +219,7 @@
     </div>
 
   </div>
+  <!-- ✅ GRID END -->
 
 </section>
 
@@ -192,8 +231,11 @@
     <div class="grid md:grid-cols-3 gap-10">
 
         {% for project in projects %}
-        <div class="group bg-white rounded-3xl overflow-hidden shadow-lg
-                    hover:-translate-y-2 hover:shadow-2xl transition duration-300">
+       <div class="group bg-white dark:bg-slate-900
+            border border-slate-200 dark:border-slate-800
+            rounded-3xl overflow-hidden shadow-lg
+            hover:-translate-y-2 hover:shadow-2xl
+            transition duration-300">
 
             <div class="overflow-hidden">
                 <img src="{{ project.image.url }}"
