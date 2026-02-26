@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- 🚀 PREMIUM HERO -->
+<section class="relative overflow-hidden">
+
+  <!-- gradient glow -->
+  <div class="absolute inset-0 bg-gradient-to-br
+              from-indigo-500/10 via-purple-500/10 to-cyan-500/10
+              blur-3xl"></div>
+
+  <div class="relative max-w-6xl mx-auto px-6 py-24 text-center">
+
+    <h1 class="text-5xl md:text-6xl font-black leading-tight mb-6">
+      Avichal Srivastava
+    </h1>
+
+    <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300
+              max-w-3xl mx-auto mb-10">
+      Full-stack & data science fresher focused on high-performance
+      Django systems, clean architecture, and real-world impact.
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-4">
+
+      <a href="/contact/"
+         class="px-8 py-4 rounded-2xl font-semibold text-white
+                bg-gradient-to-r from-indigo-500 to-purple-600
+                hover:scale-105 transition shadow-xl">
+        🚀 Hire Me
+      </a>
+
+      <a href="/static/MyResume.pdf"
+         class="px-8 py-4 rounded-2xl font-semibold
+                border border-slate-300 dark:border-slate-700
+                hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        📄 View Resume
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- 🧠 PROFESSIONAL SUMMARY -->
+<section class="max-w-6xl mx-auto px-6 py-20">
+
+  <div class="grid md:grid-cols-2 gap-12 items-center">
+
+    <!-- Left -->
+    <div>
+      <h2 class="text-4xl font-black mb-6
+                 bg-gradient-to-r from-indigo-500 to-purple-500
+                 bg-clip-text text-transparent">
+        Professional Summary
+      </h2>
+
+      <p class="text-lg leading-relaxed
+                text-slate-600 dark:text-slate-300">
+        I am a highly motivated Full-Stack and Data Science fresher
+        with strong foundations in Data Structures & Algorithms,
+        scalable Django development, and real-world problem solving.
+        I enjoy building performance-focused backend systems and
+        data-driven applications that create measurable impact.
+      </p>
+
+      <p class="mt-4 text-lg leading-relaxed
+                text-slate-600 dark:text-slate-300">
+        My recent work includes the <span class="font-semibold text-indigo-500">
+        Extinction Vault</span> and a
+        <span class="font-semibold text-indigo-500">
+        Real-Time Weather Prediction Dashboard</span>,
+        where I focused on clean architecture, usability,
+        and production-ready design. I am currently seeking
+        opportunities in product-based companies where I can
+        contribute, learn fast, and grow into a high-impact engineer.
+      </p>
+    </div>
+
+    <!-- Right Stats Card -->
+    <div class="bg-white dark:bg-slate-900
+                border border-slate-200 dark:border-slate-800
+                rounded-3xl p-8 shadow-xl">
+
+      <h3 class="text-xl font-bold mb-6 text-center">
+        Quick Snapshot
+      </h3>
+
+      <div class="grid grid-cols-2 gap-6 text-center">
+
+        <div>
+          <p class="text-3xl font-black text-indigo-500">Fresher</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">
+            Experience Level
+          </p>
+        </div>
+
+        <div>
+          <p class="text-3xl font-black text-indigo-500">DSA</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">
+            Strong Foundation
+          </p>
+        </div>
+
+        <div>
+          <p class="text-3xl font-black text-indigo-500">2+</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">
+            Major Projects
+          </p>
+        </div>
+
+        <div>
+          <p class="text-3xl font-black text-indigo-500">FAANG</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">
+            Target Companies
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 🔥 SKILLS -->
+<section class="max-w-7xl mx-auto px-6 mb-24" data-aos="fade-up">
+
+    <h2 class="text-3xl font-bold text-center mb-12">Tech Stack</h2>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+
+        {% for skill in skills %}
+<div class="bg-white rounded-2xl p-6 shadow hover:shadow-xl transition font-semibold">
+    {{ skill }}
+</div>
+{% endfor %}
+
+    </div>
+</section>
+
+<!-- 🔥 CERTIFICATIONS -->
+<section class="max-w-7xl mx-auto px-6 mb-24" data-aos="fade-up">
+
+  <h2 class="text-3xl font-bold text-center mb-12">
+    Certifications
+  </h2>
+
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <!-- Certificate Card -->
+    <div class="group bg-white dark:bg-slate-800 rounded-2xl p-6 shadow hover:shadow-2xl transition">
+
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-semibold">
+          Data Analytics and Visualization
+        </h3>
+        <span class="text-xs px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full">
+          Certified
+        </span>
+      </div>
+
+      <p class="text-sm text-slate-500 dark:text-slate-300 mb-4">
+        Summer Training focused on ML pipelines, data preprocessing,
+        model evaluation, and real-world datasets.
+      </p>
+
+      <div class="flex justify-between items-center text-sm">
+        <span class="font-medium text-slate-600 dark:text-slate-400">
+          Issued by: Deloitte 
+        </span>
+
+        <!-- OPTIONAL certificate link -->
+        <!-- Replace # with your certificate PDF -->
+        <a href="static/certificate.pdf"
+           class="text-indigo-600 font-semibold hover:underline">
+          View
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 🔥 PROJECTS -->
+<section class="max-w-7xl mx-auto px-6" data-aos="fade-up">
+
+    <h2 class="text-3xl font-bold text-center mb-12">Featured Projects</h2>
+
+    <div class="grid md:grid-cols-3 gap-10">
+
+        {% for project in projects %}
+        <div class="group bg-white rounded-3xl overflow-hidden shadow-lg
+                    hover:-translate-y-2 hover:shadow-2xl transition duration-300">
+
+            <div class="overflow-hidden">
+                <img src="{{ project.image.url }}"
+                     class="w-full h-52 object-cover group-hover:scale-110 transition duration-500">
+            </div>
+
+            <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">{{ project.title }}</h3>
+
+                <p class="text-gray-600 text-sm mb-4">
+                    {{ project.description|truncatewords:18 }}
+                </p>
+
+                <div class="flex gap-3">
+
+                    {% if project.github_link %}
+                    <a href="{{ project.github_link }}" target="_blank"
+                       class="text-sm bg-gray-900 text-white px-4 py-2 rounded-xl">
+                        Code
+                    </a>
+                    {% endif %}
+
+                    {% if project.live_link %}
+                    <a href="{{ project.live_link }}" target="_blank"
+                       class="text-sm bg-indigo-600 text-white px-4 py-2 rounded-xl">
+                        Live
+                    </a>
+                    {% endif %}
+
+                </div>
+            </div>
+
+        </div>
+        {% empty %}
+        <p class="col-span-3 text-center text-gray-500">
+            Add projects from admin to showcase your work.
+        </p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

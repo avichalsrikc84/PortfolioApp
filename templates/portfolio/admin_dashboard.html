@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+    <h1 class="text-4xl font-black mb-10">Admin Analytics Dashboard</h1>
+
+    <!-- Metrics -->
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow">
+            <h3 class="text-gray-500">Total Projects</h3>
+            <p class="text-4xl font-bold text-indigo-600">{{ total_projects }}</p>
+        </div>
+
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow">
+            <h3 class="text-gray-500">Contact Messages</h3>
+            <p class="text-4xl font-bold text-green-600">{{ total_contacts }}</p>
+        </div>
+
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow">
+            <h3 class="text-gray-500">Resume Downloads</h3>
+            <p class="text-4xl font-bold text-purple-600">{{ total_downloads }}</p>
+        </div>
+
+    </div>
+
+    <!-- Recent messages -->
+    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow p-6">
+        <h2 class="text-2xl font-bold mb-6">Recent Contacts</h2>
+
+        {% for msg in recent_contacts %}
+        <div class="border-b py-3">
+            <p class="font-semibold">{{ msg.name }} ({{ msg.email }})</p>
+            <p class="text-gray-600 text-sm">{{ msg.message|truncatewords:20 }}</p>
+        </div>
+        {% empty %}
+        <p class="text-gray-500">No messages yet.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}
